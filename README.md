@@ -20,7 +20,7 @@ No subscriptions, no accounts, no watermarks, no limits. You run it yourself, so
    node server.js
    ```
    On Windows you can double-click `start.bat` instead.
-3. Open **http://localhost:8247**
+3. Open **http://localhost:8080**
 4. Upload videos, click **+ New stream**, paste your stream key, then click **▶ Go live**.
 
 The stream only runs while your computer is on and awake. For a true 24/7 stream, host it on a server (see below).
@@ -48,7 +48,7 @@ git clone <your copy of this repo> 247loop && cd 247loop
 HOST=0.0.0.0 node server.js
 ```
 
-The log prints a **setup code**. Open `http://YOUR_SERVER_IP:8247` (open port 8247 in your cloud firewall / security list), enter the code, and pick your username and password. That's the only account there will ever be: sign-up closes as soon as it's created. (Behind CloudPanel, nginx or Caddy, use `HOST=127.0.0.1` and your domain instead.)
+The log prints a **setup code**. Open `http://YOUR_SERVER_IP:8080` (open port 8080 in your cloud firewall / security list), enter the code, and pick your username and password. That's the only account there will ever be: sign-up closes as soon as it's created. (Behind CloudPanel, nginx or Caddy, use `HOST=127.0.0.1` and your domain instead.)
 
 ### Who can get in
 
@@ -84,13 +84,13 @@ journalctl -u 247loop | grep "Setup code"   # the code for your first visit
 
 ```bash
 docker build -t 247loop .
-docker run -d --restart unless-stopped -p 8247:8247 -v 247loop-data:/data --name 247loop 247loop
+docker run -d --restart unless-stopped -p 8080:8080 -v 247loop-data:/data --name 247loop 247loop
 docker logs 247loop   # shows the setup code for your first visit
 ```
 
 ### CloudPanel / pm2
 
-Create a Node.js site in CloudPanel with App Port `8247`, upload the files into the site's `htdocs` folder, then as the site user:
+Create a Node.js site in CloudPanel with App Port `8080`, upload the files into the site's `htdocs` folder, then as the site user:
 
 ```bash
 npm install -g pm2
@@ -99,7 +99,7 @@ pm2 save
 pm2 logs 247loop   # shows the setup code for your first visit
 ```
 
-`ecosystem.config.js` binds the app to `127.0.0.1:8247`, so it's only reachable through CloudPanel's HTTPS address. Add a `@reboot pm2 resurrect` cron job so it comes back after a reboot, and raise `client_max_body_size` in the site's vhost so large videos can be uploaded.
+`ecosystem.config.js` binds the app to `127.0.0.1:8080`, so it's only reachable through CloudPanel's HTTPS address. Add a `@reboot pm2 resurrect` cron job so it comes back after a reboot, and raise `client_max_body_size` in the site's vhost so large videos can be uploaded.
 
 ## Settings (environment variables)
 
@@ -107,7 +107,7 @@ pm2 logs 247loop   # shows the setup code for your first visit
 |---|---|---|
 | `PASSWORD` | *(none)* | Optional. Sets the login password from config instead of the first-visit setup page. |
 | `LOGIN_USER` | `admin` | Username to go with `PASSWORD` |
-| `PORT` | `8247` | Web dashboard port |
+| `PORT` | `8080` | Web dashboard port |
 | `HOST` | `127.0.0.1` until a login exists, then `0.0.0.0` | Address to listen on. Set `0.0.0.0` on a server for the first visit. |
 | `DATA_DIR` | `./data` | Where videos and settings are stored. Back up this folder to back up everything. |
 | `FFMPEG_PATH` / `FFPROBE_PATH` | `ffmpeg` / `ffprobe` | Custom ffmpeg location |

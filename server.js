@@ -16,7 +16,7 @@ const account = require('./lib/account');
 // Not USERNAME: Windows already sets that to your Windows account name.
 const LOGIN_USER = process.env.LOGIN_USER || 'admin';
 const PASSWORD = process.env.PASSWORD || '';
-const PORT = Number(process.env.PORT) || 8247;
+const PORT = Number(process.env.PORT) || 8080;
 // Until there's a login, only listen on this computer unless HOST says otherwise.
 const HOST = process.env.HOST || (PASSWORD || account.exists() ? '0.0.0.0' : '127.0.0.1');
 const PUBLIC_DIR = path.join(__dirname, 'public');

@@ -12,7 +12,7 @@ module.exports = {
     restart_delay: 5000,
     env: {
       HOST: '127.0.0.1', // only reachable through CloudPanel/nginx, not directly
-      PORT: '8247',
+      PORT: '8080',
     },
   }],
 };

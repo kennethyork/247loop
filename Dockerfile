@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json server.js ./
 COPY lib ./lib
 COPY public ./public
-ENV HOST=0.0.0.0 PORT=8247 DATA_DIR=/data
+ENV HOST=0.0.0.0 PORT=8080 DATA_DIR=/data
 VOLUME /data
-EXPOSE 8247
+EXPOSE 8080
 CMD ["node", "server.js"]
