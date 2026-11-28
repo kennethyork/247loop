@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>247loop</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔁</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>🔁 247loop</h1>
+    <span class="tagline">Free 24/7 looping livestreams</span>
+    <label class="quality">Quality
+      <select id="profile"></select>
+    </label>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <h2>Streams</h2>
+        <button id="new-stream" class="primary">+ New stream</button>
+      </div>
+      <div id="streams" class="cards"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Video library</h2>
+        <button id="reprocess" hidden>Re-process videos</button>
+      </div>
+      <label id="dropzone" class="dropzone">
+        <input id="file-input" type="file" accept="video/*,.mkv,.flv,.ts" multiple hidden>
+        <strong>Drop videos here</strong> or click to upload
+        <small>Each video is converted once to the selected quality, then the stream uses almost no CPU.</small>
+      </label>
+      <div id="uploads"></div>
+      <div id="videos" class="video-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="stream-dialog">
+    <form method="dialog" id="stream-form">
+      <h2 id="stream-dialog-title">Stream</h2>
+      <label>Name <input name="name" required></label>
+      <label>Platform
+        <select name="platform">
+          <option value="youtube">YouTube</option>
+          <option value="twitch">Twitch</option>
+          <option value="kick">Kick</option>
+          <option value="facebook">Facebook</option>
+          <option value="custom">Custom RTMP</option>
+        </select>
+      </label>
+      <label>Server URL <input name="rtmpUrl" placeholder="rtmp://..." required></label>
+      <label>Stream key
+        <span class="row"><input name="streamKey" type="password" autocomplete="off" placeholder="Paste from your platform's live dashboard"><button type="button" id="toggle-key">Show</button></span>
+      </label>
+      <label class="check"><input type="checkbox" name="shuffle"> Shuffle playlist</label>
+
+      <div class="playlist-editor">
+        <div>
+          <h3>Playlist <small id="pl-count"></small></h3>
+          <ol id="pl-selected" class="pl-list"></ol>
+        </div>
+        <div>
+          <h3>Library</h3>
+          <ul id="pl-library" class="pl-list"></ul>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="delete-stream" class="danger">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancel-stream">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="log-dialog">
+    <h2>Logs</h2>
+    <pre id="log-output"></pre>
+    <div class="dialog-actions"><span class="spacer"></span><button id="close-logs">Close</button></div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

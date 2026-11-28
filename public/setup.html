@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up 247loop</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔁</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <form id="setup-form" class="setup card">
+    <h1>🔁 Create your login</h1>
+    <p class="meta">247loop has only one account. Once you create it, sign-up closes for good.</p>
+    <label>Setup code
+      <input name="code" autocomplete="off" required>
+      <small class="meta">Printed in the server log when 247loop starts (for example <code>pm2 logs 247loop</code>).</small>
+    </label>
+    <label>Username <input name="user" autocomplete="username" maxlength="64" required></label>
+    <label>Password <input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+    <label>Confirm password <input name="confirm" type="password" autocomplete="new-password" minlength="12" required></label>
+    <p id="setup-error" class="error" hidden></p>
+    <button type="submit" class="primary">Create account</button>
+  </form>
+  <script src="/setup.js"></script>
+</body>
+</html>
